@@ -1,5 +1,7 @@
 <script setup lang="ts">
-/** A box with a title around a chart or a table, with the meaning of the colours above it. */
+/** A box around a chart, with the meaning of the colours above it. */
+import UiCard from '../components/UiCard.vue'
+
 defineProps<{
   title: string
   text?: string
@@ -8,11 +10,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="uk-card">
-    <h6>{{ title }}</h6>
-    <div v-if="text" class="uk-muted uk-chart-text">
-      {{ text }}
-    </div>
+  <UiCard :title="title" :text="text">
     <div v-if="legend" class="uk-legend">
       <span v-for="item in legend" :key="item.label">
         <i v-if="item.block" class="uk-key-block" :style="{ background: item.color }" />
@@ -21,5 +19,5 @@ defineProps<{
       </span>
     </div>
     <slot />
-  </section>
+  </UiCard>
 </template>

@@ -23,13 +23,13 @@ watch(() => props.tip, async (tip) => {
 
 <template>
   <div v-if="tip" ref="box" class="uk-tip" role="tooltip" :style="{ left: `${left}px`, top: `${tip.y + 12}px` }">
-    <div class="uk-muted">
+    <div class="uk-hint">
       {{ tip.title }}
     </div>
     <div v-for="(row, index) in tip.rows" :key="index" class="uk-tip-row">
       <i v-if="row.color" class="uk-key-line" :class="{ 'uk-dashed': row.dashed }" :style="{ borderColor: row.color }" />
       <strong>{{ row.value }}</strong>
-      <span v-if="row.label" class="uk-muted">{{ row.label }}</span>
+      <span v-if="row.label" class="uk-hint">{{ row.label }}</span>
     </div>
   </div>
 </template>

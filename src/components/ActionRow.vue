@@ -5,6 +5,9 @@
  */
 import { onBeforeUnmount, ref, watch } from 'vue'
 
+import ListRow from './ListRow.vue'
+import StateBadge from './StateBadge.vue'
+
 const props = defineProps<{
   title: string
   text: string
@@ -14,6 +17,8 @@ const props = defineProps<{
   confirm?: string
   /** Words on the button instead of the arrow, for something that happens right away and not at Save. */
   buttonText?: string
+  /** Words in place of the button when there is nothing to do any more, such as `Added`. */
+  done?: string
   disabled?: boolean
 }>()
 const emit = defineEmits<{ run: [] }>()
@@ -43,19 +48,16 @@ onBeforeUnmount(reset)
 </script>
 
 <template>
-  <li class="list-group-item">
-    <div class="d-flex justify-content-between align-items-center">
-      <div class="pe-2">
-        <div>{{ title }}</div>
-        <div class="text-muted uk-small" aria-live="polite">
-          {{ isAsking ? confirm : text }}
-        </div>
-        <!-- More text below it, such as what happened after the last click -->
-        <slot />
-      </div>
+  <ListRow :title="title" :text="isAsking ? confirm : text">
+    <slot />
+    <template #aside>
+      <StateBadge v-if="done">
+        {{ done }}
+      </StateBadge>
       <button
+        v-else
         type="button"
-        class="btn m-0 ms-3 py-1 text-nowrap uk-arrow"
+        class="btn uk-row-button"
         :class="isAsking ? 'btn-danger' : 'btn-primary'"
         :disabled="disabled"
         :aria-label="isAsking ? `Confirm: ${label ?? title}` : label ?? title"
@@ -66,6 +68,6 @@ onBeforeUnmount(reset)
         </template>
         <i v-else aria-hidden="true" class="fas fa-arrow-right" />
       </button>
-    </div>
-  </li>
+    </template>
+  </ListRow>
 </template>

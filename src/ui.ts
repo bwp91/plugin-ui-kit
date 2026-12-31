@@ -44,7 +44,10 @@ export interface PluginUi {
    * for `changeConfig`: return `NO_CHANGE` when there is nothing to do.
    */
   prepare?: (config: PluginConfig) => unknown
-  /** Extra content for the welcome page, which a user sees once. */
+  /**
+   * What a new user has to know or do first, on the welcome page. A `<p>` is for a sentence, and a `UiCard` with an
+   * `<ol class="uk-steps">` for steps. Without it, the page only says that the settings come next.
+   */
   intro?: Component
   /** The tab that opens after the welcome page. The default is the first tab. */
   introOpens?: string
@@ -90,28 +93,86 @@ export interface DeviceField {
   show?: (device: Device) => unknown
 }
 
-/** The rows that most plugins have. */
-export const basicFields: DeviceField[] = [
-  {
-    label: 'Serial Number',
-    value: device => device.context.serialNumber ?? deviceInfo(device, 'Serial Number'),
-  },
-  {
-    label: 'Model',
-    value: device => device.context.model ?? deviceInfo(device, 'Model'),
-  },
-  {
-    label: 'Firmware Version',
-    value: device => device.context.firmwareRevision ?? deviceInfo(device, 'Firmware Revision'),
-  },
-]
+/** A row with a green dot for "Online", and a red one for "Offline". */
+export function onlineField(label: string, status: (device: Device) => unknown): DeviceField {
+  return {
+    label,
+    status,
+    statusText: ['Online', 'Offline'],
+  }
+}
+
+type Read = (device: Device) => unknown
+
+export interface DeviceDetails {
+  /** Is the device online? For more than one connection, use a list of `onlineField`. */
+  online?: DeviceField[] | Read
+  id?: Read
+  /** Only when the settings form has another name for the id, such as `Lock ID`. */
+  idLabel?: string
+  serialNumber?: Read
+  manufacturer?: Read
+  model?: Read
+  firmware?: Read
+  hardware?: Read
+  ipAddress?: Read
+  macAddress?: Read
+  /** The rows that only this plugin has. */
+  more?: DeviceField[]
+  picture?: (device: Device) => string | null
+}
+
+/** The rows of the table with the details of a device. All plugins have the same names, in the same order. */
+export function deviceFields({ online, idLabel = 'Device ID', more = [], picture, ...details }: DeviceDetails): DeviceField[] {
+  const names = {
+    id: idLabel,
+    serialNumber: 'Serial Number',
+    manufacturer: 'Manufacturer',
+    model: 'Model',
+    firmware: 'Firmware Version',
+    hardware: 'Hardware Version',
+    ipAddress: 'IP Address',
+    macAddress: 'MAC Address',
+  }
+  return [
+    ...(typeof online === 'function'
+      ? [
+          onlineField('Status', online),
+        ]
+      : online ?? []),
+    ...Object.entries(names).flatMap(([key, label]) => {
+      const value = details[key as keyof typeof names]
+      return value
+        ? [
+            { label, value },
+          ]
+        : []
+    }),
+    ...more,
+    ...(picture
+      ? [
+          { label: 'Picture', picture },
+        ]
+      : []),
+  ]
+}
+
+/** The rows for a plugin that keeps the normal details in `context`, or leaves them to Homebridge. */
+export const basicFields: DeviceField[] = deviceFields({
+  serialNumber: device => device.context.serialNumber ?? deviceInfo(device, 'Serial Number'),
+  model: device => device.context.model ?? deviceInfo(device, 'Model'),
+  firmware: device => device.context.firmwareRevision ?? deviceInfo(device, 'Firmware Revision'),
+})
+
+/** The `note` for a plugin with devices that are added to the Home app on their own. Homebridge does not list those. */
+export const EXTERNAL_NOTE = 'Devices that you add to the Home app one by one (external accessories) are not listed here.'
 
 export interface DevicesTabOptions extends Partial<Pick<Tab, 'id' | 'label'>> {
   fields: DeviceField[]
   /** With this, the tab gets the buttons to add, remove and hide devices. */
   config?: DeviceConfig
   source?: 'hap' | 'matter'
-  /** A line below the table. */
+  /** A line below the table, such as `EXTERNAL_NOTE`. */
   note?: string
   /** Leave out what is not a device, such as a switch that the plugin made itself. */
   filter?: (device: Device) => boolean

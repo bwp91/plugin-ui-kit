@@ -3,62 +3,246 @@
  * so there is little to do here. All our own names start with `uk-`.
  */
 
+/* All space between the parts of a page is here, so it is the same everywhere: 24px below the tabs, and 16px between two parts */
+.uk-page p {
+  margin-bottom: 12px;
+}
+
+.uk-page .uk-logo {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.uk-tab {
+  margin-top: 24px;
+}
+
+.uk-tab > *,
+.uk-tab > div > * {
+  margin-bottom: 16px;
+}
+
+.uk-page .btn,
+.uk-page .list-group {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 /* On a small screen the buttons go to a second line, and the last tab is not cut off */
 .uk-tabs {
   flex-wrap: wrap;
 }
 
-.uk-tabs > .btn {
-  margin-left: 0;
-  margin-right: 0;
+.uk-intro > p {
+  text-align: center;
 }
 
-.uk-small {
-  font-size: 0.85rem;
+.uk-steps {
+  margin-bottom: 0;
+  padding-left: 20px;
 }
 
-.uk-arrow {
+.uk-steps > li:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+/* Less important text, such as the hints in the settings form */
+.uk-page .uk-hint {
+  color: var(--uk-muted);
+  font-size: 0.875em;
+  margin-bottom: 0;
+}
+
+.uk-page .uk-empty {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.uk-card {
+  border: 1px solid var(--uk-border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.uk-page .uk-card > .uk-hint {
+  margin-bottom: 12px;
+}
+
+/* The hint is close to its title */
+.uk-page .uk-card > .uk-card-head + .uk-hint {
+  margin-top: -8px;
+}
+
+/* The box has enough space at its end */
+.uk-page .uk-card > :last-child,
+.uk-page .uk-card > :last-child:not(.uk-fields) > :last-child {
+  margin-bottom: 0;
+}
+
+.uk-card-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.uk-page h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.uk-field {
+  margin-bottom: 16px;
+}
+
+.uk-page label {
+  margin-bottom: 4px;
+}
+
+.uk-field > .uk-hint {
+  margin-top: 4px;
+}
+
+/* Two or more fields next to each other. On a small screen they go below each other */
+.uk-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 16px;
+}
+
+.uk-fields > * {
+  margin-bottom: 0;
+}
+
+/* A list in a box starts where the title of the box starts */
+.uk-page .uk-card .list-group-item {
+  background-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.uk-page .uk-check {
+  line-height: 25px;
+  margin-bottom: 0;
+  min-height: 25px;
+}
+
+.uk-check > .uk-hint {
+  line-height: 1.5;
+}
+
+.uk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.uk-row {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.uk-row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.uk-aside {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.uk-row-button {
   min-width: 50px;
+  padding-bottom: 4px;
+  padding-top: 4px;
+}
+
+.uk-page .uk-notice {
+  border: 1px solid var(--uk-border);
+  border-left: 4px solid var(--uk-notice);
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.uk-notice.uk-error {
+  --uk-notice: var(--uk-bad);
+}
+
+.uk-notice.uk-info {
+  --uk-notice: var(--uk-series-1);
+}
+
+.uk-notice.uk-success {
+  --uk-notice: var(--uk-good);
+}
+
+.uk-notice.uk-warning {
+  --uk-notice: var(--uk-warning);
 }
 
 .uk-picture {
   width: 150px;
 }
 
-.uk-table th[scope='col']:first-child,
-.uk-table th[scope='row'] {
-  width: 40%;
+.uk-table-box {
+  margin-bottom: 16px;
+  overflow-x: auto;
 }
 
-.uk-table td {
+.uk-page .uk-table {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.uk-page .uk-table th {
+  font-weight: 400;
+}
+
+/* The Homebridge UI makes this text too light to read */
+.uk-page .uk-table td {
+  color: var(--uk-muted) !important;
   overflow-wrap: anywhere;
 }
 
+.uk-page .uk-table td .uk-check {
+  color: var(--uk-text);
+}
+
+.uk-page .uk-table th,
+.uk-page .uk-table td {
+  vertical-align: middle;
+}
+
+.uk-page .uk-table td.text-end {
+  white-space: nowrap;
+}
+
+.uk-page .uk-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.uk-details th {
+  width: 40%;
+}
+
 .uk-choice {
-  margin: 0;
   padding: 4px 12px;
-  text-transform: none;
 }
 
-/* The small arrow of a drop-down list, which the Homebridge UI takes away */
-.uk-select {
-  /* Only our own arrow, and not also the one of the browser */
-  appearance: none;
-}
-
-.uk-select:not(:disabled) {
-  background-image:
-    linear-gradient(45deg, transparent 50%, gray 50%), linear-gradient(135deg, gray 50%, transparent 50%),
-    linear-gradient(to right, #ccc, #ccc);
-  background-position:
-    calc(100% - 20px) calc(1em + 2px),
-    calc(100% - 15px) calc(1em + 2px),
-    calc(100% - 2.5em) 0.5em;
-  background-repeat: no-repeat;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1px 1.5em;
+@media (max-width: 480px) {
+  .uk-choice {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
 }
 
 .dark-mode {
@@ -66,42 +250,67 @@
   color: lightgrey;
 }
 
-.dark-mode .form-control {
+.dark-mode .form-control,
+.dark-mode .uk-page .form-select {
   background-color: #333333 !important;
   border: none !important;
   color: #eeeeee !important;
+  color-scheme: dark;
 }
 
-.dark-mode .uk-table thead,
-.dark-mode .uk-table tbody,
-.dark-mode .uk-table tr {
-  border-style: hidden;
+/* The colour of the theme is made for a light page. Lighter, it can be read here too */
+.dark-mode .uk-page a:not(.btn) {
+  filter: brightness(1.7);
+}
+
+.dark-mode .uk-page .text-success {
+  color: var(--uk-good) !important;
+}
+
+.dark-mode .uk-page .text-danger {
+  color: var(--uk-bad) !important;
+}
+
+/* The arrow of a drop-down list is dark, and this page is too */
+.dark-mode .uk-page .form-select:not(:disabled) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dddddd' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.dark-mode .uk-page .uk-table > :not(caption) > * > * {
+  border-color: var(--uk-border);
 }
 
 .dark-mode .uk-page th {
   color: #eeeeee !important;
-  font-weight: 500 !important;
 }
 
-.dark-mode .uk-page .list-group-item {
+.dark-mode .uk-page .uk-tab > .list-group > .list-group-item,
+.dark-mode .uk-page .uk-tab > div > .list-group > .list-group-item {
   background-color: #333333;
   border-color: #444444;
   color: #eeeeee;
 }
 
-/* A box in a list would have the same colour as the list */
-.dark-mode .uk-page .list-group-item .form-control {
-  background-color: #1f1f1f !important;
+.dark-mode .uk-page .list-group-item {
+  color: #eeeeee;
 }
 
-.dark-mode .uk-page .text-muted {
-  color: #aaaaaa !important;
+/* A box in a list would have the same colour as the list */
+.dark-mode .uk-page .list-group-item .form-control,
+.dark-mode .uk-page .list-group-item .form-select {
+  background-color: #1f1f1f !important;
 }
 
 .uk-support .uk-note {
   border-left: 4px solid var(--uk-series-1);
   font-size: inherit;
   padding: 4px 12px;
+}
+
+.uk-support h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 20px;
 }
 
 /* Charts. They are drawn here, so nothing comes from the internet. */
@@ -115,7 +324,12 @@
   --uk-series-6: #008a17;
   --uk-series-7: #6a4ce2;
   --uk-series-8: #ec4647;
-  --uk-border: rgba(0, 0, 0, 0.12);
+  --uk-good: #198754;
+  --uk-bad: #d32f2f;
+  --uk-warning: #ffa000;
+  --uk-text: #000000;
+  --uk-muted: #666666;
+  --uk-border: rgba(0, 0, 0, 0.176);
   --uk-tip-background: #ffffff;
   --uk-tip-border: rgba(0, 0, 0, 0.15);
 }
@@ -130,48 +344,26 @@
   --uk-series-6: #0aac23;
   --uk-series-7: #9887ef;
   --uk-series-8: #eb6263;
-  --uk-border: rgba(255, 255, 255, 0.14);
+  --uk-good: #3fb871;
+  --uk-bad: #f06560;
+  --uk-text: #eeeeee;
+  --uk-muted: #aaaaaa;
+  --uk-border: rgba(255, 255, 255, 0.18);
   --uk-tip-background: #2b2b2a;
   --uk-tip-border: rgba(255, 255, 255, 0.18);
-}
-
-.uk-muted {
-  opacity: 0.7;
-}
-
-.uk-small-table {
-  font-size: 0.85rem;
-  width: 100%;
-}
-
-.uk-small-table th,
-.uk-small-table td {
-  border-top: 1px solid var(--uk-border);
-  padding: 4px 6px;
 }
 
 .uk-tiles {
   display: grid;
   gap: 8px;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
-.uk-tile,
-.uk-card {
+.uk-tile {
   border: 1px solid var(--uk-border);
   border-radius: 6px;
   padding: 10px 12px;
-}
-
-.uk-card {
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-}
-
-.uk-card h6 {
-  font-weight: 600;
-  margin: 0 0 2px;
 }
 
 .uk-tile-value {
@@ -181,15 +373,9 @@
   line-height: 1.2;
 }
 
-.uk-tile-label,
 .uk-legend,
-.uk-chart-text,
 .uk-tip {
   font-size: 0.8rem;
-}
-
-.uk-chart-text {
-  margin-bottom: 6px;
 }
 
 .uk-legend {

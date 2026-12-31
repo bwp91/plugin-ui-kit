@@ -80,7 +80,7 @@ describe('the text of the Support tab', () => {
   it('shows a note and a table', () => {
     const html = supportFromReadme(readFileSync(join(plugin, 'README.md'), 'utf8'))
     expect(html).toContain('<blockquote class="uk-note">\n<p><strong>Note</strong><br>This works at home.</p>')
-    expect(html).toContain('<table class="table table-sm">')
+    expect(html).toContain('<table class="table uk-table">')
     expect(html).toContain('<td>200</td>')
   })
 

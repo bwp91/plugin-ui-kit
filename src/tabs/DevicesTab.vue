@@ -8,8 +8,9 @@ import type { DeviceField } from '../ui.js'
 import { computed, onMounted, ref } from 'vue'
 
 import ActionRow from '../components/ActionRow.vue'
+import DeviceTable from '../components/DeviceTable.vue'
+import EmptyText from '../components/EmptyText.vue'
 import SelectBox from '../components/SelectBox.vue'
-import StatusDot from '../components/StatusDot.vue'
 import { changeConfig, NO_CHANGE, readConfig } from '../config.js'
 import {
   addEntry,
@@ -47,9 +48,6 @@ const options = computed(() => devices.value.map(x => ({
   text: x.displayName,
   value: deviceKey(x),
 })))
-const rows = computed(() => props.fields.filter(field => !field.picture && device.value && (!field.show || field.show(device.value))))
-const pictures = computed(() => props.fields.flatMap(field => (device.value && field.picture?.(device.value)) || []))
-
 const found = computed(() => props.config && device.value
   ? findEntry(pluginConfig.value, props.config, device.value)
   : null)
@@ -66,13 +64,6 @@ const removeAllWarning = computed(() => total.value
     ? 'entry'
     : 'entries'}.`
   : undefined)
-
-function textOf(field: DeviceField): string {
-  const value = field.value?.(device.value!)
-  return value === undefined || value === null || value === ''
-    ? 'N/A'
-    : String(value)
-}
 
 /** Does one change to the settings, and shows the newest settings after it, also when nothing was changed. */
 async function change(work: (config: PluginConfig) => unknown): Promise<void> {
@@ -131,7 +122,7 @@ async function toggleHidden(): Promise<void> {
     }
     setHidden(props.config!, chosen, entry.entry, hide)
     toast.success(
-      `${chosen.displayName} will be ${hide ? 'hidden from' : 'shown in'} HomeKit - press Save to apply.`,
+      `${chosen.displayName} will be ${hide ? 'hidden from' : 'shown in'} Apple Home - press Save to apply.`,
       hide ? 'Device Hidden' : 'Device Unhidden',
     )
   })
@@ -202,7 +193,7 @@ onMounted(async () => {
     <SelectBox v-model="selectedKey" label="Device" :options="options" empty="No Devices" />
 
     <template v-if="device">
-      <ul v-if="config || actions" class="list-group mt-4 mx-0">
+      <ul v-if="config || actions" class="list-group">
         <template v-if="config">
           <ActionRow
             title="Add All Devices"
@@ -237,9 +228,9 @@ onMounted(async () => {
             v-if="canHide"
             :title="hidden ? 'Show This Device' : 'Hide This Device'"
             :text="hidden
-              ? 'Show this device in HomeKit again. The config entry is kept.'
-              : 'Hide this device from HomeKit. This adds the device to the config if needed.'"
-            :label="hidden ? 'Show this device in HomeKit' : 'Hide this device from HomeKit'"
+              ? 'Show this device in Apple Home again. The config entry is kept.'
+              : 'Hide this device from Apple Home. This adds the device to the config if needed.'"
+            :label="hidden ? 'Show this device in Apple Home' : 'Hide this device from Apple Home'"
             @run="toggleHidden"
           />
         </template>
@@ -250,48 +241,13 @@ onMounted(async () => {
         />
       </ul>
 
-      <table class="table w-100 mt-4 uk-table">
-        <thead>
-          <tr class="table-active">
-            <th scope="col">
-              Device Name
-            </th>
-            <th scope="col">
-              {{ device.displayName }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="field in rows" :key="field.label">
-            <th scope="row">
-              {{ field.label }}
-            </th>
-            <td>
-              <StatusDot v-if="field.status" :good="!!field.status(device)">
-                {{ (field.statusText ?? ['Yes', 'No'])[field.status(device) ? 0 : 1] }}
-              </StatusDot>
-              <a
-                v-else-if="field.link?.(device)"
-                :href="field.link(device)!.url"
-                target="_blank"
-                rel="noreferrer noopener"
-                class="primary-text"
-              >{{ field.link(device)!.text }}</a>
-              <template v-else>
-                {{ textOf(field) }}
-              </template>
-            </td>
-          </tr>
-          <tr v-for="picture in pictures" :key="picture">
-            <td colspan="2" class="text-center">
-              <img :src="picture" alt="" class="uk-picture">
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <DeviceTable :device="device" :fields="fields" />
     </template>
 
-    <p v-if="note" class="text-center mt-3">
+    <EmptyText v-if="!device">
+      Your devices appear here once Homebridge has found them.
+    </EmptyText>
+    <p v-if="note" class="uk-hint uk-empty">
       {{ note }}
     </p>
   </div>

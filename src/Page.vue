@@ -6,6 +6,7 @@ import type { PluginUi, Tab } from './ui.js'
 
 import { computed, onMounted, ref } from 'vue'
 
+import ButtonRow from './components/ButtonRow.vue'
 import { changeConfig, readConfig } from './config.js'
 import { getHost, showError } from './host.js'
 
@@ -65,20 +66,23 @@ onMounted(async () => {
 
 <template>
   <div class="uk-page">
-    <p class="text-center">
+    <p class="uk-logo">
       <img :src="ui.logo.src" :alt="`${ui.name} logo`" :style="{ width: ui.logo.width }">
     </p>
 
-    <div v-if="stage === 'intro'">
-      <p class="lead text-center">
+    <div v-if="stage === 'intro'" class="uk-intro">
+      <p class="lead">
         Thank you for installing <strong>{{ ui.name }}</strong>
       </p>
       <component :is="ui.intro" v-if="ui.intro" />
-      <div class="text-center">
+      <p v-else>
+        Enter your settings on the next page.
+      </p>
+      <ButtonRow>
         <button type="button" class="btn btn-primary" @click="openTab(ui.introOpens)">
           Continue &rarr;
         </button>
-      </div>
+      </ButtonRow>
     </div>
 
     <template v-if="stage === 'tabs'">
@@ -98,7 +102,7 @@ onMounted(async () => {
 
       <component :is="ui.banner" v-if="ui.banner" />
 
-      <div v-for="tab in drawnTabs" v-show="tab === current" :key="tab.id" class="mt-4">
+      <div v-for="tab in drawnTabs" v-show="tab === current" :key="tab.id" class="uk-tab">
         <component :is="tab.component" v-bind="tab.props" :active="tab === current" :plugin-name="ui.name" />
       </div>
     </template>

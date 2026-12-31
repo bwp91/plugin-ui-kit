@@ -388,11 +388,11 @@ describe('the devices in the settings', () => {
 
   it('hides a device and makes an entry for it, and shows it again', async () => {
     const { click, host } = await openDevices()
-    await click('Hide this device from HomeKit')
+    await click('Hide this device from Apple Home')
     expect(host.save()[0].lights).toEqual([
       { label: 'Desk Lamp', serial: 'CD:34', ignore: true },
     ])
-    await click('Show this device in HomeKit')
+    await click('Show this device in Apple Home')
     expect(host.save()[0].lights).toEqual([
       { label: 'Desk Lamp', serial: 'CD:34' },
     ])
@@ -442,7 +442,7 @@ describe('the devices in the settings', () => {
         lists: ['options.devices'],
       }),
     )
-    await click('Hide this device from HomeKit')
+    await click('Hide this device from Apple Home')
     expect(host.save()[0].options).toEqual({
       rate: 60,
       devices: [

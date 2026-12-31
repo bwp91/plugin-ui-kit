@@ -10,12 +10,12 @@ const model = defineModel<T>()
 </script>
 
 <template>
-  <select v-if="options.length" v-model="model" class="form-control uk-select" :aria-label="label">
+  <select v-if="options.length" v-model="model" class="form-select" :aria-label="label">
     <option v-for="option in options" :key="option.value" :value="option.value">
       {{ option.text }}
     </option>
   </select>
-  <select v-else class="form-control uk-select" :aria-label="label" disabled>
+  <select v-else class="form-select" :aria-label="label" disabled>
     <option>{{ empty ?? 'Nothing to choose' }}</option>
   </select>
 </template>
