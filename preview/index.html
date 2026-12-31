@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Settings page preview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <div id="preview"></div>
+    <script type="module">
+      import ui from '__UI__'
+      import sample from '__SAMPLE__'
+      import { showPreview } from '__KIT__/preview/preview.ts'
+      showPreview(ui, sample, '__ALIAS__')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+/*
+ * The look that all plugins share. The Homebridge UI brings its own styles (Bootstrap 5, Font Awesome and the theme of the user),
+ * so there is little to do here. All our own names start with `uk-`.
+ */
+
+/* On a small screen the buttons go to a second line, and the last tab is not cut off */
+.uk-tabs {
+  flex-wrap: wrap;
+}
+
+.uk-tabs > .btn {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.uk-small {
+  font-size: 0.85rem;
+}
+
+.uk-arrow {
+  min-width: 50px;
+}
+
+.uk-picture {
+  width: 150px;
+}
+
+.uk-table th[scope='col']:first-child,
+.uk-table th[scope='row'] {
+  width: 40%;
+}
+
+.uk-table td {
+  overflow-wrap: anywhere;
+}
+
+.uk-choice {
+  margin: 0;
+  padding: 4px 12px;
+  text-transform: none;
+}
+
+/* The small arrow of a drop-down list, which the Homebridge UI takes away */
+.uk-select {
+  /* Only our own arrow, and not also the one of the browser */
+  appearance: none;
+}
+
+.uk-select:not(:disabled) {
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%), linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px),
+    calc(100% - 2.5em) 0.5em;
+  background-repeat: no-repeat;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 1.5em;
+}
+
+.dark-mode {
+  background-color: #242424;
+  color: lightgrey;
+}
+
+.dark-mode .form-control {
+  background-color: #333333 !important;
+  border: none !important;
+  color: #eeeeee !important;
+}
+
+.dark-mode .uk-table thead,
+.dark-mode .uk-table tbody,
+.dark-mode .uk-table tr {
+  border-style: hidden;
+}
+
+.dark-mode .uk-page th {
+  color: #eeeeee !important;
+  font-weight: 500 !important;
+}
+
+.dark-mode .uk-page .list-group-item {
+  background-color: #333333;
+  border-color: #444444;
+  color: #eeeeee;
+}
+
+/* A box in a list would have the same colour as the list */
+.dark-mode .uk-page .list-group-item .form-control {
+  background-color: #1f1f1f !important;
+}
+
+.dark-mode .uk-page .text-muted {
+  color: #aaaaaa !important;
+}
+
+.uk-support .uk-note {
+  border-left: 4px solid var(--uk-series-1);
+  font-size: inherit;
+  padding: 4px 12px;
+}
+
+/* Charts. They are drawn here, so nothing comes from the internet. */
+.uk-page {
+  --uk-series-1: #2a78d6;
+  --uk-series-1-soft: #86b6ef;
+  --uk-series-2: #eb6834;
+  --uk-series-3: #00b894;
+  --uk-series-4: #f2a600;
+  --uk-series-5: #ee7fac;
+  --uk-series-6: #008a17;
+  --uk-series-7: #6a4ce2;
+  --uk-series-8: #ec4647;
+  --uk-border: rgba(0, 0, 0, 0.12);
+  --uk-tip-background: #ffffff;
+  --uk-tip-border: rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode .uk-page {
+  --uk-series-1: #3987e5;
+  --uk-series-1-soft: #184f95;
+  --uk-series-2: #d95926;
+  --uk-series-3: #00a888;
+  --uk-series-4: #d28e05;
+  --uk-series-5: #e24d8b;
+  --uk-series-6: #0aac23;
+  --uk-series-7: #9887ef;
+  --uk-series-8: #eb6263;
+  --uk-border: rgba(255, 255, 255, 0.14);
+  --uk-tip-background: #2b2b2a;
+  --uk-tip-border: rgba(255, 255, 255, 0.18);
+}
+
+.uk-muted {
+  opacity: 0.7;
+}
+
+.uk-small-table {
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.uk-small-table th,
+.uk-small-table td {
+  border-top: 1px solid var(--uk-border);
+  padding: 4px 6px;
+}
+
+.uk-tiles {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin-bottom: 12px;
+}
+
+.uk-tile,
+.uk-card {
+  border: 1px solid var(--uk-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.uk-card {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+}
+
+.uk-card h6 {
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.uk-tile-value {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.uk-tile-label,
+.uk-legend,
+.uk-chart-text,
+.uk-tip {
+  font-size: 0.8rem;
+}
+
+.uk-chart-text {
+  margin-bottom: 6px;
+}
+
+.uk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.uk-legend span,
+.uk-tip-row {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.uk-tip-row {
+  display: flex;
+}
+
+.uk-key-line {
+  border-top: 2px solid;
+  display: inline-block;
+  width: 16px;
+}
+
+.uk-key-line.uk-dashed {
+  border-top-style: dashed;
+}
+
+.uk-key-block {
+  border-radius: 2px;
+  display: inline-block;
+  height: 10px;
+  width: 12px;
+}
+
+.uk-chart {
+  position: relative;
+}
+
+.uk-chart svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+
+.uk-chart svg text {
+  fill: currentColor;
+  font-size: 11px;
+}
+
+.uk-chart .uk-axis text {
+  opacity: 0.7;
+}
+
+.uk-chart .uk-grid line {
+  stroke: currentColor;
+  stroke-opacity: 0.12;
+}
+
+.uk-chart .uk-hit {
+  cursor: crosshair;
+  fill: transparent;
+}
+
+.uk-chart .uk-dot {
+  stroke: var(--uk-tip-background);
+  stroke-width: 2;
+}
+
+.uk-chart .uk-mark:hover {
+  opacity: 0.8;
+}
+
+.uk-tip {
+  background: var(--uk-tip-background);
+  border: 1px solid var(--uk-tip-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 6px 9px;
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+  z-index: 10;
+}

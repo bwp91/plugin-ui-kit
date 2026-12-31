@@ -1,0 +1,1 @@
+{ "pluginAlias": "Example", "pluginType": "platform", "singular": true, "customUi": true, "customUiPath": "./dist/homebridge-ui" }

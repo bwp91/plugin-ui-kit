@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.plugin.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["src", "testing", "preview", "test"]
+}

@@ -1,0 +1,30 @@
+/**
+ * Makes the text of the Support tab from the README of the plugin, so the two always say the same.
+ *
+ * It takes everything from "### Plugin Information" on. HTML in the README is shown as text and is not used.
+ */
+
+import MarkdownIt from 'markdown-it'
+
+const markdown = new MarkdownIt({ html: false })
+
+markdown.renderer.rules.heading_open = () => '<h5>'
+markdown.renderer.rules.heading_close = () => '</h5>\n'
+markdown.renderer.rules.table_open = () => '<table class="table table-sm">\n'
+markdown.renderer.rules.link_open = (tokens, index, options, env, self) => {
+  // A link opens in a new window, as this page sits in a small window of the Homebridge UI
+  tokens[index].attrSet('target', '_blank')
+  tokens[index].attrSet('rel', 'noreferrer noopener')
+  return self.renderToken(tokens, index, options)
+}
+// A picture would come from the internet, so there is only its text
+markdown.renderer.rules.image = (tokens, index) => markdown.utils.escapeHtml(tokens[index].content)
+
+export function supportFromReadme(readme) {
+  const start = readme.search(/^### Plugin Information$/m)
+  if (start === -1) {
+    throw new Error('README.md has no line "### Plugin Information", and the Support tab starts there.')
+  }
+  return markdown.render(readme.slice(start)).trim().replace(/<blockquote>\n<p>\[!([A-Z])([A-Z]+)\]\n?/g, (_, first, rest) =>
+    `<blockquote class="uk-note">\n<p><strong>${first}${rest.toLowerCase()}</strong><br>`)
+}
