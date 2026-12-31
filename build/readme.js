@@ -10,7 +10,10 @@ const markdown = new MarkdownIt({ html: false })
 
 markdown.renderer.rules.heading_open = () => '<h5>'
 markdown.renderer.rules.heading_close = () => '</h5>\n'
-markdown.renderer.rules.table_open = () => '<table class="table table-sm">\n'
+// The same look as the tables on the other tabs
+markdown.renderer.rules.table_open = () => '<div class="uk-table-box"><table class="table uk-table">\n'
+markdown.renderer.rules.table_close = () => '</table></div>\n'
+markdown.renderer.rules.thead_open = () => '<thead class="table-active">\n'
 markdown.renderer.rules.link_open = (tokens, index, options, env, self) => {
   // A link opens in a new window, as this page sits in a small window of the Homebridge UI
   tokens[index].attrSet('target', '_blank')

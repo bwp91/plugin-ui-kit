@@ -2,7 +2,11 @@
 
 All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 
-## v1.0.1 (Pending Release)
+## v1.1.0 (Pending Release)
+
+### Added
+
+- feat: shared elements for all pages, with the look of the settings form
 
 ### Changed
 

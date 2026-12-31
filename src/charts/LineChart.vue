@@ -165,7 +165,7 @@ function hide(): void {
 <template>
   <div ref="box" class="uk-chart">
     <svg :viewBox="`0 0 ${width} ${HEIGHT}`" :height="HEIGHT">
-      <text v-if="!values.length" :x="width / 2" :y="HEIGHT / 2" text-anchor="middle" class="uk-muted">
+      <text v-if="!values.length" :x="width / 2" :y="HEIGHT / 2" text-anchor="middle" class="uk-axis">
         No readings in this period
       </text>
       <template v-else>

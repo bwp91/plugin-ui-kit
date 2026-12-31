@@ -11,7 +11,7 @@ defineProps<{ tiles: StatTile[] }>()
       <div class="uk-tile-value">
         {{ tile.value }}
       </div>
-      <div class="uk-tile-label uk-muted">
+      <div class="uk-hint">
         {{ tile.label }}
       </div>
     </div>

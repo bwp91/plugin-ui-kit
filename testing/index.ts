@@ -1,6 +1,6 @@
 /** Helpers for the tests of a plugin's settings page. They use the page like a user does: by the texts on it. */
 
-import type { VueWrapper } from '@vue/test-utils'
+import type { DOMWrapper, VueWrapper } from '@vue/test-utils'
 
 import type { PluginUi } from '../src/ui.js'
 import type { Sample } from './fake-host.js'
@@ -18,6 +18,8 @@ export { flushPromises } from '@vue/test-utils'
 export interface OpenPage {
   host: FakeHost
   page: VueWrapper
+  /** The box, list or check box with this label, or with this name for people who cannot see the page. */
+  box: (label: string) => DOMWrapper<HTMLInputElement>
   /** Click the button with this text, or with this name for people who cannot see the page. */
   click: (name: string) => Promise<void>
   /** Choose something in a drop-down list, by the texts that are on the page. */
@@ -37,6 +39,18 @@ export async function openPage(ui: PluginUi, sample: Sample = {}, alias = 'Test'
   return {
     host,
     page,
+    box(name) {
+      // The star of a field that has to be filled in is not a part of its name
+      const label = page.findAll('label').find(x => x.isVisible() && x.text().replace(/\*$/, '') === name)
+      const id = label?.attributes('for')
+      const found = id
+        ? page.find<HTMLInputElement>(`[id="${id}"]`)
+        : label?.find('input') ?? page.findAll<HTMLInputElement>('input, select, textarea').find(x => x.isVisible() && x.attributes('aria-label') === name)
+      if (!found?.exists()) {
+        throw new Error(`There is no box "${name}"`)
+      }
+      return found
+    },
     async choose(list, option) {
       const select = page.find(`select[aria-label="${list}"]`)
       const found = select.findAll('option').find(x => x.text() === option)

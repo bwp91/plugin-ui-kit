@@ -72,19 +72,53 @@ devicesTab({
 - `header` is a component above the list, about all devices
 - `actions` is a component with more `ActionRow`s for the chosen device
 
+### The rows of a device
+
+`deviceFields` makes the rows, always with the same names and in the same order. Give it what the plugin knows, and leave out the rest.
+
+```ts
+devicesTab({
+  fields: deviceFields({
+    online: device => device.context.isOnline,
+    id: device => device.context.id,
+    model: device => device.context.model,
+    more: [{ label: 'Port', value: device => device.context.port }],
+  }),
+})
+```
+
+- `idLabel` is for an id that has another name in the settings form, such as `Lock ID`
+- `more` is for rows that only this plugin has
+- `online` can be a list of `onlineField('LAN Status', device => …)`, for a device with two connections
+- `EXTERNAL_NOTE` is the `note` for a plugin with devices that Homebridge does not list
+
 ### An own tab
 
 ```ts
 { id: 'energy', label: 'Energy', component: Energy }
 ```
 
-`Energy.vue` can use these parts, so it looks like the other plugins:
+`Energy.vue` is made of these parts. They look like the settings form of the Homebridge UI, so all plugins look the same:
 
-- `ActionRow`: a text with a button behind it, which can ask "are you sure?" first
-- `SelectBox`, `ButtonChoice`, `StatusDot`
+- `UiCard`: a box with a title, a short text, and with `#aside` something on the right of the title
+- `FormField`: a label, a box to type or choose in, and a hint below it
+- `SelectBox`, `CheckBox`, `ButtonChoice`
+- `ButtonRow`: the buttons, in the middle
+- `ListRow`: a line in a `<ul class="list-group">`, and `ActionRow`: the same with a button, which can ask "are you sure?" first
+- `DataTable`: a table with a grey line of titles, and `DeviceTable`: the details of one device
+- `NoticeBox`: a message that stays on the page, `EmptyText`: what to say when there is nothing to show
+- `StateBadge`, `StatusDot`
 - `ChartCard`, `StatTiles`, `LineChart`, `BarChart`, `TimelineChart`
   - A bar in `BarChart` can have `parts`, each with its own colour. The colours are `var(--uk-series-1)` to `var(--uk-series-8)`, always from 1 on
-- the style `uk-small-table` for a small table, and `uk-muted` for less important text
+- the styles `uk-hint` for less important text, `uk-steps` for a list of steps, and `uk-fields` for fields next to each other
+
+### What all pages do the same
+
+- The tabs are Settings, then the plugin's own tabs, then My Devices, then Support
+- The main button is `btn-primary`, a second one is `btn-elegant`, and one that takes something away is `btn-danger`
+- Titles, labels, buttons and the titles of a table are in Title Case. All other text is in whole sentences, with a full stop
+- It is "Apple Home" and not "HomeKit", as a device can also be there with Matter
+- A welcome page has short sentences in `<p>`, or a `UiCard` with `<ol class="uk-steps">`. Without an own text, the page says that the settings are next
 
 And these functions:
 
@@ -114,7 +148,8 @@ Run these in the folder of a plugin.
 ```ts
 import { openPage } from '@bwp91/plugin-ui-kit/testing'
 
-const { click, host, text } = await openPage(ui, sample, 'Example')
+const { box, click, host, text } = await openPage(ui, sample, 'Example')
+await box('Search').setValue('lamp')
 await click('My Devices')
 await click('Add this device to the config')
 expect(host.save()).toEqual([/* what is in config.json now */])

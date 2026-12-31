@@ -96,7 +96,7 @@ function show(event: FocusEvent | PointerEvent, bar: TimelineBar, lane: number):
         />
       </g>
     </svg>
-    <p v-else class="uk-muted">
+    <p v-else class="uk-hint uk-empty">
       Nothing recorded yet.
     </p>
     <ChartTip :tip="tip" :width="width" />
