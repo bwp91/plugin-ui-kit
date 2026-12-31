@@ -2,6 +2,12 @@
 
 All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 
+## v1.0.1 (Pending Release)
+
+### Changed
+
+- chore(github): let Dependabot check for updates once a month, with small updates together
+
 ## v1.0.0 (2026-12-31)
 
 ### Added
