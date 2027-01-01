@@ -14,6 +14,7 @@ All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 - docs: add a security policy
 - fix: do not accept names such as __proto__ for a list in the settings
 - chore(deps): dependency updates
+- chore: allow the install script of fsevents
 
 ## v1.0.0 (2026-12-31)
 
