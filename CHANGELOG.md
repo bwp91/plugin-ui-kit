@@ -2,7 +2,7 @@
 
 All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 
-## v1.1.0 (Pending Release)
+## v1.1.0 (2027-01-01)
 
 ### Added
 
