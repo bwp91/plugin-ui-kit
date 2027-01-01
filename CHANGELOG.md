@@ -12,6 +12,7 @@ All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - docs: add a security policy
+- fix: do not accept names such as __proto__ for a list in the settings
 
 ## v1.0.0 (2026-12-31)
 

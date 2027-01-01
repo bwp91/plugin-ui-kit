@@ -48,9 +48,17 @@ export function looseId(id: unknown): string {
   return String(id ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '')
 }
 
+/** These names reach the inside of every object in the page, and not a setting. */
+function settingName(name: string): string {
+  if (name === '__proto__' || name === 'constructor' || name === 'prototype') {
+    throw new Error(`"${name}" can not be used as the name of a setting`)
+  }
+  return name
+}
+
 /** The object that holds a list, and the name of the list in it. `options.devices` is `devices` in `config.options`. */
 function locate(config: PluginConfig, path: string, create: boolean): { holder: Record<string, any> | undefined, key: string } {
-  const parts = path.split('.')
+  const parts = path.split('.').map(settingName)
   const key = parts.pop()!
   let holder: Record<string, any> | undefined = config
   for (const part of parts) {
