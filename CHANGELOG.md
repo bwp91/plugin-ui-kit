@@ -7,6 +7,7 @@ All notable changes to `@bwp91/plugin-ui-kit` will be documented in this file.
 ### Changed
 
 - chore(github): let Dependabot check for updates once a month, with small updates together
+- docs: add a security policy
 
 ## v1.0.0 (2026-12-31)
 
